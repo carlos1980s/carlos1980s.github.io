@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carlos Marin Ronco — Data & AI Leader</title>
+  <meta name="description" content="Data and AI leader with 20 years in banking and financial markets. Building AI capabilities that deliver measurable business value." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a0f;
+      --bg-card: #12121a;
+      --bg-card-hover: #1a1a26;
+      --border: #1e1e2e;
+      --text: #e4e4ef;
+      --text-muted: #8888a0;
+      --accent: #6366f1;
+      --accent-glow: rgba(99, 102, 241, 0.15);
+      --accent2: #06b6d4;
+      --accent3: #a78bfa;
+      --gradient: linear-gradient(135deg, #6366f1, #06b6d4);
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Ambient background glow */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 20%, rgba(99,102,241,0.04) 0%, transparent 50%),
+                  radial-gradient(circle at 70% 80%, rgba(6,182,212,0.03) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
+    a:hover { color: var(--accent2); }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10, 10, 15, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .container {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    nav .logo {
+      font-weight: 700; font-size: 1.1rem; letter-spacing: -0.02em;
+      background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    nav ul { list-style: none; display: flex; gap: 28px; }
+    nav ul li a {
+      color: var(--text-muted); font-size: 0.875rem; font-weight: 500;
+      transition: color 0.2s; letter-spacing: 0.01em;
+    }
+    nav ul li a:hover { color: var(--text); }
+
+    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--text-muted); margin: 5px 0; transition: 0.3s; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding-top: 64px;
+    }
+    .hero-content { width: 100%; }
+    .hero-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 0.8rem; color: var(--accent);
+      background: var(--accent-glow); border: 1px solid rgba(99,102,241,0.2);
+      padding: 6px 14px; border-radius: 20px; margin-bottom: 28px;
+    }
+    .hero-label .dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+    h1 .gradient {
+      background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.15rem; color: var(--text-muted); max-width: 600px;
+      line-height: 1.7; margin-bottom: 40px;
+    }
+    .hero-links { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px; border-radius: 10px; font-size: 0.9rem; font-weight: 500;
+      transition: all 0.25s; border: none; cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--gradient); color: #fff;
+      box-shadow: 0 4px 20px rgba(99,102,241,0.3);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 30px rgba(99,102,241,0.4); color: #fff; }
+    .btn-outline {
+      background: transparent; color: var(--text); border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── SECTIONS ── */
+    section { padding: 100px 0; }
+    .section-label {
+      font-family: var(--mono); font-size: 0.8rem; color: var(--accent);
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 48px;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .about-text { color: var(--text-muted); font-size: 1rem; }
+    .about-text p + p { margin-top: 16px; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .stat-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 24px; text-align: center; transition: border-color 0.3s;
+    }
+    .stat-card:hover { border-color: rgba(99,102,241,0.3); }
+    .stat-num {
+      font-size: 2rem; font-weight: 700;
+      background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+
+    /* ── EXPERIENCE ── */
+    .timeline { position: relative; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 2px; background: var(--border);
+    }
+    .timeline-item {
+      position: relative; padding-left: 40px; margin-bottom: 48px;
+    }
+    .timeline-item::before {
+      content: ''; position: absolute; left: -5px; top: 8px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--bg); border: 2px solid var(--accent);
+    }
+    .timeline-item:first-child::before {
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+    .tl-company {
+      font-size: 1.1rem; font-weight: 600; color: var(--text);
+    }
+    .tl-location { color: var(--text-muted); font-size: 0.85rem; margin-left: 8px; }
+    .tl-role { margin-top: 16px; }
+    .tl-role-title { font-weight: 600; font-size: 1rem; }
+    .tl-role-date { font-family: var(--mono); font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+    .tl-details {
+      margin-top: 12px; color: var(--text-muted); font-size: 0.9rem;
+    }
+    .tl-details li { margin-bottom: 8px; padding-left: 16px; position: relative; list-style: none; }
+    .tl-details li::before {
+      content: ''; position: absolute; left: 0; top: 10px;
+      width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
+      opacity: 0.5;
+    }
+    .tl-toggle {
+      background: none; border: none; color: var(--accent); font-size: 0.85rem;
+      cursor: pointer; margin-top: 8px; font-family: var(--font);
+    }
+    .tl-toggle:hover { color: var(--accent2); }
+    .tl-hidden { display: none; }
+
+    /* ── SKILLS ── */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 24px; transition: all 0.3s;
+    }
+    .skill-card:hover { border-color: rgba(99,102,241,0.3); transform: translateY(-2px); }
+    .skill-icon { font-size: 1.5rem; margin-bottom: 12px; }
+    .skill-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; }
+    .skill-desc { font-size: 0.82rem; color: var(--text-muted); }
+
+    /* ── EDUCATION ── */
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .edu-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 28px; transition: border-color 0.3s;
+    }
+    .edu-card:hover { border-color: rgba(99,102,241,0.3); }
+    .edu-degree { font-weight: 600; font-size: 1rem; margin-bottom: 4px; }
+    .edu-school { color: var(--accent); font-size: 0.9rem; }
+    .edu-year { font-family: var(--mono); font-size: 0.78rem; color: var(--text-muted); margin-top: 8px; }
+    .edu-detail { font-size: 0.85rem; color: var(--text-muted); margin-top: 6px; }
+
+    /* ── CONTACT ── */
+    .contact-section { text-align: center; }
+    .contact-section .section-title { margin-bottom: 16px; }
+    .contact-sub { color: var(--text-muted); margin-bottom: 36px; max-width: 500px; margin-left: auto; margin-right: auto; }
+    .contact-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .contact-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 20px; font-size: 0.9rem; color: var(--text); transition: all 0.25s;
+    }
+    .contact-chip:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    .contact-chip svg { width: 18px; height: 18px; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border); padding: 32px 0; text-align: center;
+      font-size: 0.8rem; color: var(--text-muted);
+    }
+
+    /* ── ANIMATIONS ── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .about-grid, .edu-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      nav ul { display: none; }
+      nav ul.open {
+        display: flex; flex-direction: column;
+        position: absolute; top: 64px; left: 0; right: 0;
+        background: rgba(10,10,15,0.95); backdrop-filter: blur(20px);
+        padding: 24px; gap: 20px; border-bottom: 1px solid var(--border);
+      }
+      .hamburger { display: block; }
+      .hero { min-height: auto; padding-top: 120px; padding-bottom: 60px; }
+    }
+    @media (max-width: 480px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .stat-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <a href="#" class="logo">CMR</a>
+    <ul id="navMenu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" onclick="document.getElementById('navMenu').classList.toggle('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-label"><span class="dot"></span> Open to opportunities</div>
+      <h1>Carlos Marin Ronco<br/><span class="gradient">Data & AI Leader</span></h1>
+      <p class="hero-sub">20 years in banking and financial markets — building AI capabilities, data products, and high-performing teams that deliver measurable business value.</p>
+      <div class="hero-links">
+        <a href="#contact" class="btn btn-primary">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Get in touch
+        </a>
+        <a href="https://linkedin.com/in/carlos-marin-r/" target="_blank" class="btn btn-outline">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/carlos1980s" target="_blank" class="btn btn-outline">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">// about</div>
+      <h2 class="section-title">Background</h2>
+    </div>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p>Data and AI leader with two decades in banking and financial markets, combining deep credit and structured products expertise with a proven track record of building data products and AI capabilities that deliver measurable business value.</p>
+        <p>Currently heading Data Analytics & AI for Risk and Compliance at Standard Chartered Bank in Singapore, leading a team of 50+ and delivering LLM, GenAI and agentic AI products that drive regulatory efficiency, risk reduction and data-driven decision-making.</p>
+        <p>Previously at Deutsche Bank's Credit Correlation desk in London, pricing a $5B+ portfolio and designing methodologies approved by BaFin under IMM/CRR.</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-num">20+</div>
+          <div class="stat-label">Years in Finance</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">50+</div>
+          <div class="stat-label">Team Members Led</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">$5B+</div>
+          <div class="stat-label">Portfolio Managed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">11</div>
+          <div class="stat-label">Years at SCB</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">// experience</div>
+      <h2 class="section-title">Career Journey</h2>
+    </div>
+    <div class="timeline reveal">
+
+      <!-- SCB -->
+      <div class="timeline-item">
+        <div class="tl-company">Standard Chartered Bank <span class="tl-location">Singapore &middot; 11 years</span></div>
+
+        <div class="tl-role">
+          <div class="tl-role-title">Executive Director — Head, Data Analytics & AI</div>
+          <div class="tl-role-date">Oct 2022 — Present</div>
+          <ul class="tl-details">
+            <li>Designed and delivered data products and AI analytics capabilities with quantifiable business ROI — including automated regulatory reporting pipelines, AI-driven early-warning credit risk tools, and LLM-based compliance intelligence.</li>
+            <li>Built and deployed large language models and generative-AI solutions for regulatory intelligence, compliance queries and risk reporting.</li>
+            <li id="scb-extra" class="tl-hidden">Developed AI-powered early-warning engines fusing unstructured news with structured credit data to detect emerging risk trends.</li>
+            <li class="tl-hidden">Architected an autonomous agentic AI platform for interpreting regulatory documents at scale.</li>
+            <li class="tl-hidden">Defined and executed the AI/GenAI roadmap for risk & compliance, aligning with business objectives.</li>
+            <li class="tl-hidden">Led a team of 50+ data scientists, engineers and analysts delivering enterprise AI platforms.</li>
+            <li class="tl-hidden">Spearheaded cross-functional collaborations embedding AI into stress testing, ESG/climate-risk analytics.</li>
+          </ul>
+          <button class="tl-toggle" onclick="toggleDetails(this)">Show more ↓</button>
+        </div>
+
+        <div class="tl-role">
+          <div class="tl-role-title">Director — Data Analytics and Insights</div>
+          <div class="tl-role-date">Feb 2020 — Oct 2022</div>
+          <ul class="tl-details">
+            <li>Led the Lending business analytics team through the bank-wide IBOR/LIBOR-to-RFR transition using data analytics to identify and triage the full lending portfolio.</li>
+            <li>Architected ROBI, a unified client-view platform integrating data from 30+ systems for portfolio-level LIBOR exposure.</li>
+          </ul>
+        </div>
+
+        <div class="tl-role">
+          <div class="tl-role-title">Director — Model Risk Management, Traded Risk Models</div>
+          <div class="tl-role-date">Oct 2018 — Feb 2020</div>
+          <ul class="tl-details">
+            <li>Implemented new Model Risk Policy under SR 11-7 for Financial Markets Models.</li>
+            <li>Led validation and governance of main Financial Markets regulatory models: IMA, IMM, CRR.</li>
+          </ul>
+        </div>
+
+        <div class="tl-role">
+          <div class="tl-role-title">Director — Group COO, Financial Markets Product Services</div>
+          <div class="tl-role-date">Dec 2015 — Sep 2018</div>
+          <ul class="tl-details">
+            <li>Led project management for Financial Markets new products onboarding: business cases, revenue prediction, booking model production, UAT and product governance.</li>
+          </ul>
+        </div>
+
+        <div class="tl-role">
+          <div class="tl-role-title">Senior Manager — Prudent Valuations</div>
+          <div class="tl-role-date">Aug 2014 — Nov 2015</div>
+          <ul class="tl-details">
+            <li>Designed and presented to the PRA the SCB Financial Markets PVA Methodology Framework, ensuring CRD-CRR compliance.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Deutsche Bank -->
+      <div class="timeline-item">
+        <div class="tl-company">Deutsche Bank <span class="tl-location">London</span></div>
+        <div class="tl-role">
+          <div class="tl-role-title">Credit Correlation IPV, Assistant Vice President</div>
+          <div class="tl-role-date">Feb 2011 — Aug 2014</div>
+          <ul class="tl-details">
+            <li>Developed pricing, valuation and reserves calculations for Credit Pool Derivatives portfolio ($5B+) with Fair Value Reserves > $150M.</li>
+            <li>Designed Liquidity Classification methodology approved by BaFin as key input for IMM under CRR.</li>
+            <li>Recognised with the 2013 Star Award for Team Excellence in DB Finance.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- BBVA -->
+      <div class="timeline-item">
+        <div class="tl-company">BBVA <span class="tl-location">Madrid</span></div>
+        <div class="tl-role">
+          <div class="tl-role-title">Global Markets FX Trader — Quantitative Research Analyst</div>
+          <div class="tl-role-date">Feb 2008 — Feb 2010</div>
+          <ul class="tl-details">
+            <li>Developed statistical tools for volatility surface prediction used in BBVA Research forecasting models.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Markit -->
+      <div class="timeline-item">
+        <div class="tl-company">Markit <span class="tl-location">London</span></div>
+        <div class="tl-role">
+          <div class="tl-role-title">Portfolio Valuations Analyst</div>
+          <div class="tl-role-date">Jan 2007 — Feb 2008</div>
+          <ul class="tl-details">
+            <li>Performed portfolio valuations and analysis supporting market pricing and risk assessment.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">// skills</div>
+      <h2 class="section-title">Expertise</h2>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-card">
+        <div class="skill-icon">&#x1F9E0;</div>
+        <div class="skill-name">AI/GenAI at Scale</div>
+        <div class="skill-desc">LLMs, agentic AI, generative AI deployment for enterprise risk and compliance</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">&#x1F4CA;</div>
+        <div class="skill-name">Data Strategy & Monetisation</div>
+        <div class="skill-desc">Data product development, ROI quantification, data governance and ethics</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">&#x1F3E6;</div>
+        <div class="skill-name">Credit & Structured Products</div>
+        <div class="skill-desc">Derivatives pricing, model risk management, prudent valuations</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">&#x1F465;</div>
+        <div class="skill-name">Executive Leadership</div>
+        <div class="skill-desc">C-Suite and Board stakeholder management, team building, culture transformation</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">&#x1F4BB;</div>
+        <div class="skill-name">Technical Foundations</div>
+        <div class="skill-desc">Python, SQL, statistical analysis, quantitative modelling</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">&#x1F30F;</div>
+        <div class="skill-name">Regulatory & Compliance</div>
+        <div class="skill-desc">SR 11-7, CRD-CRR, PVA frameworks, BaFin, PRA engagement</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">// education</div>
+      <h2 class="section-title">Education</h2>
+    </div>
+    <div class="edu-grid reveal">
+      <div class="edu-card">
+        <div class="edu-degree">Finance, Actuarial Sciences & Engineering</div>
+        <div class="edu-school">Universidad Carlos III de Madrid</div>
+        <div class="edu-year">2001 — 2005</div>
+        <div class="edu-detail">Licenciado (Bachelor + Master)</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">Electronics, Robotics & Communications Engineering</div>
+        <div class="edu-school">Universidad Europea</div>
+        <div class="edu-year">2000 — 2005</div>
+        <div class="edu-detail">Ingeniero (Engineering Degree)</div>
+      </div>
+    </div>
+    <div style="margin-top: 32px; display: flex; gap: 24px; flex-wrap: wrap;" class="reveal">
+      <div class="contact-chip" style="cursor: default;">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Spanish (Native)
+      </div>
+      <div class="contact-chip" style="cursor: default;">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        English (Fluent)
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="container reveal">
+    <div class="section-label">// contact</div>
+    <h2 class="section-title">Let's Connect</h2>
+    <p class="contact-sub">Open to senior executive roles in Data, AI, and Analytics across Southeast Asia. Let's talk.</p>
+    <div class="contact-links">
+      <a href="mailto:carlosmronco@gmail.com" class="contact-chip">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        carlosmronco@gmail.com
+      </a>
+      <a href="https://linkedin.com/in/carlos-marin-r/" target="_blank" class="contact-chip">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/carlos1980s" target="_blank" class="contact-chip">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <div class="contact-chip" style="cursor: default;">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Singapore
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">&copy; 2026 Carlos Marin Ronco. All rights reserved.</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Toggle details
+  function toggleDetails(btn) {
+    const items = btn.parentElement.querySelectorAll('.tl-hidden');
+    const showing = items[0]?.style.display === 'list-item';
+    items.forEach(i => i.style.display = showing ? 'none' : 'list-item');
+    btn.textContent = showing ? 'Show more \u2193' : 'Show less \u2191';
+  }
+
+  // Close mobile menu on link click
+  document.querySelectorAll('#navMenu a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navMenu').classList.remove('open'));
+  });
+</script>
+
+</body>
+</html>
